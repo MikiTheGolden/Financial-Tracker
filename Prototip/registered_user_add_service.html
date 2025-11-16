@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <link rel="stylesheet" href="style.css">
+        <title>Unos novog servisa</title>
+        <script>
+        window.addEventListener("DOMContentLoaded", () => {
+            const perSpan = document.querySelector('input[name="perSpan"]');
+            const spanText = document.querySelector('span[name="spanText"]');
+            const inSpans = document.querySelector('input[name="inSpans"]');
+            const periodSpan = document.querySelector('select[name="periodSpan"]');
+            
+            periodSpan.addEventListener('change', () => {
+                if(periodSpan.value == "months") {
+                    perSpan.classList.add('hidden');
+                    spanText.textContent = "jednom u";
+                    inSpans.classList.remove('hidden');
+                }
+                else {
+                    perSpan.classList.remove('hidden');
+                    spanText.textContent = "put(a) u";
+                    inSpans.classList.add('hidden');
+                }
+            });
+        });
+        </script>
+    </head>
+    <body>
+        <div id="homebar">
+            <ul id="homebarList">
+                <li class="homebarListItem">
+                    <button class="homebarButton" onclick="document.location='registered_user_transactions.html'">Transakcije</button>
+                </li>
+                <li class="homebarListItem">
+                    <button class="homebarButton" onclick="document.location='registered_user_accounts.html'">Računi</button>
+                </li>
+                <li class="homebarListItem">
+                    <button class="homebarButton"onclick="document.location='registered_user_budgets.html'">Budžeti</button>
+                </li>
+                <li class="homebarListItem">
+                    <button class="homebarButton" onclick="document.location='registered_user_subscriptions.html'">Pretplate</button>
+                </li>
+            </ul>
+            <button id="logoutButton" class="homebarButton" onclick="document.location='any_user_login_page.html'">Izloguj se</button>
+        </div>
+        <div id="form">
+            <div class="formRow">
+                <label for="name"> Naziv Usluge </label>
+                <input name="name" type="text"/>
+            </div>
+            <div class="formRow">
+                <label for="price"> Cena </label>
+                <input name="price" type="number"/>
+            </div>
+            <div class="formRow multiInputRow">
+                <label> Period </label>
+                <input name="perSpan" type="number">
+                <span name="spanText"> put(a) u </span>
+                <input name="inSpans" type="number" class="hidden">
+                <select name="periodSpan">
+                    <option value="month" selected> mesecu </option>
+                    <option value="months"> meseci </option>
+                    <option value="year"> godini </option>
+                </select>
+            </div>
+            <div class="formRow">
+                <label for="date"> Datum početka pretplate </label>
+                <input name="date" type="date"/>
+            </div>
+            <button class="addButton"> Dodaj novu pretplatu </button>
+        </div>
+    </body>
+</html>

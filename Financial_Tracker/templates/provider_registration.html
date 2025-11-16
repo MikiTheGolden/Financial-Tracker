@@ -1,0 +1,28 @@
+{% extends 'any_user.html' %}
+{% load static %}
+{% block title %} Registrovanje {% endblock %}
+{% block content %}
+    <h1>Registrovanje pružaoca usluga</h1>
+    <form id="form">
+        {% csrf_token %}
+    {% for field in form %}
+        {% include "form_field.html" %}
+    {% endfor %}
+    <div class="formRow">
+      <button class="addButton" type="submit">Registruj se</button>
+    </div>
+    </form>
+    <script src="{% static 'javascript/send_form_request.js' %}"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () =>{
+        attach_form_api_request("/api/register_provider",
+            (data) => {
+                alert("Uspesno registrovanje");
+                window.location.href="/login";
+            },
+            (data) => {
+                alert("Greska: " + data.error);
+            });
+        });
+    </script>
+{% endblock %}

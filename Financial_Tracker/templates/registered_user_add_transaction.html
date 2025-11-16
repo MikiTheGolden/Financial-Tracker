@@ -1,0 +1,109 @@
+{% extends 'registered_user.html' %}
+{% load static %}
+{% block title %} Transakcije {% endblock %}
+{% block content %}
+{{ types_map|json_script:"types_map" }}
+    <form id="form">
+        {% csrf_token %}
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    {{ form.media }}
+    {% for field in form %}
+        {% include "form_field.html" %}
+    {% endfor %}
+    {% if edit %}
+        <button type="submit" class="addButton"> Sačuvaj izmene </button>
+    {% else %}
+        <button type="submit" class="addButton"> Dodaj novu transakciju </button>
+    {% endif %}
+    </form>
+    <script src="{% static 'javascript/send_form_request.js' %}"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            attach_form_api_request("{% if edit %}/api/save_transaction/{{ id }}{% else %}/api/add_transaction{% endif %}",
+                (data) => {
+                    {% if edit %}
+                    alert("Uspešno ste izmenili transakciju.");
+                    {% else %}
+                    alert("Uspešno ste napravili novu transakciju.");
+                    {% endif %}
+                    window.location.href="/transactions/1/";
+                },
+                (data) => {
+                    alert("Greška: " + data.message);
+                });
+
+            const TYPES = JSON.parse(document.getElementById("types_map").textContent);
+            const type = document.querySelector('select[name="tip"]');
+            const fromAccountLabel = document.querySelector('label[for="racsa"]');
+            const toAccountLabel = document.querySelector('label[for="racna"]');
+            const fromAccount = document.getElementById("row-racsa")
+            const toAccount = document.getElementById("row-racna");
+
+            function updateBankAccounts() {
+                if (Number(type.value) === TYPES["prihod"]) {
+                    fromAccount.classList.add('hidden');
+                    toAccount.classList.remove('hidden');
+                    toAccountLabel.textContent = "Račun transakcije"
+                } else if (Number(type.value) === TYPES["rashod"]) {
+                    fromAccount.classList.remove('hidden');
+                    toAccount.classList.add('hidden');
+                    fromAccountLabel.textContent = "Račun transakcije"
+                } else {
+                    fromAccount.classList.remove('hidden');
+                    toAccount.classList.remove('hidden');
+                    fromAccountLabel.textContent = "Sa računa"
+                    toAccountLabel.textContent = "Na račun"
+                }
+            }
+
+            type.addEventListener('change', updateBankAccounts);
+            updateBankAccounts();
+
+            const category = document.getElementById("id_idkat");
+            const amount = document.getElementById("id_iznos");
+            const currency = document.getElementById("id_idval");
+            const accountFrom = document.getElementById("id_racsa");
+            const accountTo = document.getElementById("id_racna");
+
+            let changed = false;
+            [category, amount, currency, accountFrom, accountTo, type].forEach(field =>
+                field.addEventListener("input", async(e) => {
+                    changed = true;
+                })
+            );
+
+            let timer;
+            document.getElementById("id_naziv").addEventListener("input", async(e) => {
+                const name = e.target.value;
+                if (!name || changed) return;
+
+                // Prevent too many requests being sent out
+                clearTimeout(timer);
+                timer = setTimeout(() => {
+                    send_ajax_request("GET", "/api/autofill_transaction",
+                    (data) => {
+                        let categoryExists = false;
+                        for (const opt of category.options) {
+                            if (opt.value === data.category.id) {
+                                categoryExists = true;
+                                break;
+                            }
+                        }
+                        if (!categoryExists) {
+                            const option = new Option(data.category.name, data.category.id);
+                            category.append(option);
+                        }
+                        $(category).val(data.category.id).trigger("change");
+                        amount.value = data.amount;
+                        currency.currency = data.currency;
+                        type.value = data.type;
+                        accountFrom.value = data.accountFrom;
+                        accountTo.value = data.accountTo;
+                        updateBankAccounts();
+                    },
+                    (data) => {}, "name", name);
+                }, 250);
+            });
+        });
+    </script>
+{% endblock %}

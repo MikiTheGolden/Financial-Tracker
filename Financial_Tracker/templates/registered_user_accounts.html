@@ -1,0 +1,42 @@
+{% extends 'registered_user.html' %}
+{% load static %}
+{% block title %} Računi {% endblock %}
+{% block content %}
+<button class="addButton" onclick="document.location='{% url 'new_account' %}'"> Dodaj novi račun </button>
+{% csrf_token %}
+<table id="contentTable">
+    <tr>
+        <th class="tableHeader"> Naziv računa </th>
+        <th class="tableHeader"> Valuta </th>
+        <th class="tableHeader"> Tip </th>
+        <th class="tableHeader"> Stanje </th>
+        <th class="tableHeader"> Brisanje </th>
+    </tr>
+    {% for account in accounts %}
+    <tr id="row-{{ account.idrac }}">
+        <td class="tableVal"> {{ account.naziv }} </td>
+        <td class="tableVal"> {{ account.idval.naziv }} </td>
+        <td class="tableVal"> {{ account.tip.naziv }} </td>
+        <td class="tableVal"> {{ account.stanje }} </td>
+        <td class="tableVal">
+            <button class="deleteButton" onclick="delete_account({{ account.idrac }}, '{{ account.naziv }}')">X</button>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+    <script src="{% static '/javascript/generic_ajax_request.js' %}"></script>
+<script>
+function delete_account(id, name) {
+    let answer = confirm(`Da li želite da trajno obrišete račun "${name}"?\nSve transakcije vezane za njega će takođe biti obrisane!`);
+    if (answer) {
+        send_ajax_request("DELETE", "api/delete_account",
+            (data) => {
+            alert(`Uspešno ste izbrisali račun "${name}".`);
+            document.getElementById("row-" + id).classList.add("hidden");
+        }, (data) => {
+            alert(`Greška:` + data.message);
+        }, "id", id);
+    }
+}
+</script>
+{% endblock %}

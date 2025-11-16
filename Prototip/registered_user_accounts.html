@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <link rel="stylesheet" href="style.css">
+        <title>Računi</title>
+        <script>
+            function confirmDelete(name) {
+              if (confirm(`Da li želite da trajno obrišete račun "${name}"?\nSve transakcije vezane za njega će takođe biti obrisane!`)) {
+                alert(`Uspešno ste obrisali račun "${name}".`);
+              }
+            }
+        </script>
+    </head>
+    <body>
+        <div id="homebar">
+            <ul id="homebarList">
+                <li class="homebarListItem">
+                    <button class="homebarButton" onclick="document.location='registered_user_transactions.html'">Transakcije</button>
+                </li>
+                <li class="homebarListItem">
+                    <button class="homebarButton" onclick="document.location='registered_user_accounts.html'">Računi</button>
+                </li>
+                <li class="homebarListItem">
+                    <button class="homebarButton"onclick="document.location='registered_user_budgets.html'">Budžeti</button>
+                </li>
+                <li class="homebarListItem">
+                    <button class="homebarButton" onclick="document.location='registered_user_subscriptions.html'">Pretplate</button>
+                </li>
+            </ul>
+            <button id="logoutButton" class="homebarButton" onclick="document.location='any_user_login_page.html'">Izloguj se</button>
+        </div>
+        <div id="currencyBar">
+            <ul id="currencyList">
+                <li class="currencyListItem"><p class="currencyBarText">1 EUR = 117.16 RSD</p></li>
+                <li class="currencyListItem"><p class="currencyBarText">1 USD = 100.02 RSD</p></li>
+                <li class="currencyListItem"><p class="currencyBarText">1 GBP = 135.84 RSD</p></li>
+                <li class="currencyListItem"><p class="currencyBarText">1 CHF = 124.32 RSD</p></li>
+                <li class="currencyListItem"><p class="currencyBarText">1 DKK = 15.70 RSD</p></li>
+                <li class="currencyListItem"><p class="currencyBarText">1 SEK = 10.48 RSD</p></li>
+                <li class="currencyListItem"><p class="currencyBarText">1 RUB = 1.26 RSD</p></li>
+            </ul>
+            <div style="display: flex; justify-content: space-between;">
+                <input type="text" placeholder="Količina iz" class="currencyField">
+                <select name="currency" class="currencyField" style="margin-left: 0;">
+                    <option value="rsd" selected> RSD </option>
+                    <option value="eur"> EUR </option>
+                    <option value="usd"> USD </option>
+                    <option value="gbp"> GBP </option>
+                    <option value="chf"> CHF </option>
+                    <option value="dkk"> DKK </option>
+                    <option value="sek"> SEK </option>
+                    <option value="rub"> RUB </option>
+                </select>
+                <button class="homebarButton">=></button>
+                <input type="text" placeholder="Količina u" class="currencyField" disabled>
+                <select name="currency" class="currencyField" style="margin-left: 0;">
+                    <option value="rsd"> RSD </option>
+                    <option value="eur" selected> EUR </option>
+                    <option value="usd"> USD </option>
+                    <option value="gbp"> GBP </option>
+                    <option value="chf"> CHF </option>
+                    <option value="dkk"> DKK </option>
+                    <option value="sek"> SEK </option>
+                    <option value="rub"> RUB </option>
+                </select>
+            </div>
+        </div>
+        <button class="addButton" onclick="document.location='registered_user_add_account.html'"> Dodaj novi račun </button>
+        <table id="contentTable">
+            <tr>
+                <th class="tableHeader"> Naziv računa </th>
+                <th class="tableHeader"> Valuta </th>
+                <th class="tableHeader"> Tip </th>
+                <th class="tableHeader"> Stanje </th>
+                <th class="tableHeader"> Brisanje </th>
+            </tr>
+            <tr>
+                <td class="tableVal"> Novčanik </td>
+                <td class="tableVal"> RSD </td>
+                <td class="tableVal"> Keš </td>
+                <td class="tableVal"> 2730.00 </td>
+                <td class="tableVal"> 
+                    <button class="deleteButton" onclick="confirmDelete('Novčanik')">X</button> 
+                </td>
+            </tr>
+            <tr>
+                <td class="tableVal"> Štek </td>
+                <td class="tableVal"> RSD </td>
+                <td class="tableVal"> Keš </td>
+                <td class="tableVal"> 135000.00 </td>
+                <td class="tableVal"> 
+                    <button class="deleteButton" onclick="confirmDelete('Štek')">X</button> 
+                </td>
+            </tr>
+            <tr>
+                <td class="tableVal"> Račun banka </td>
+                <td class="tableVal"> RSD </td>
+                <td class="tableVal"> Tekući račun </td>
+                <td class="tableVal"> 23753.65 </td>
+                <td class="tableVal"> 
+                    <button class="deleteButton" onclick="confirmDelete('Račun')">X</button> 
+                </td>
+            </tr>
+            <tr>
+                <td class="tableVal"> Devizni račun </td>
+                <td class="tableVal"> EUR </td>
+                <td class="tableVal"> Tekući račun </td>
+                <td class="tableVal"> 37.31 </td>
+                <td class="tableVal"> 
+                    <button class="deleteButton" onclick="confirmDelete('Devizni račun')">X</button> 
+                </td>
+            </tr>
+        </table>
+    </body>
+</html>

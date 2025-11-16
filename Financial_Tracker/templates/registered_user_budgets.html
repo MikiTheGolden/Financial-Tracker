@@ -1,0 +1,47 @@
+{% extends 'registered_user.html' %}
+{% load static %}
+{% block title %} Budžeti {% endblock %}
+{% block content %}
+<button class="addButton" onclick="document.location='{% url 'new_budget' %}'"> Dodaj novi budžet</button>
+{% csrf_token %}
+<table id="contentTable">
+    <tr>
+        <th class="tableHeader"> Naziv budžeta </th>
+        <th class="tableHeader"> Tip </th>
+        <th class="tableHeader"> Stanje </th>
+        <th class="tableHeader"> Datum početka </th>
+        <th class="tableHeader"> Kategorija </th>
+        <th class="tableHeader"> Račun </th>
+        <th class="tableHeader"> Brisanje </th>
+    </tr>
+    {% for budget in budgets %}
+        <tr id="row-{{ budget.idbud }}">
+            <td class="tableVal"> {{ budget.naziv }} </td>
+            <td class="tableVal"> {{ budget.tip.naziv }} </td>
+            <td class="tableVal"> {{ budget.stanje }}/{{ budget.iznos }} {{ budget.idval.naziv }} </td>
+            <td class="tableVal"> {{ budget.datum|date:"d/m/Y" }} </td>
+            <td class="tableVal"> {{ budget.idkat.naziv }}</td>
+            <td class="tableVal"> {{ budget.idrac.naziv }}  </td>
+            <td class="tableVal">
+                <button class="deleteButton" onclick="delete_budget({{ budget.idbud }}, '{{ budget.naziv }}')">X</button>
+            </td>
+        </tr>
+    {% endfor %}
+</table>
+    <script src="{% static '/javascript/generic_ajax_request.js' %}"></script>
+    <script>
+    function delete_budget(id, name){
+        let answer = confirm(`Da li želite da obrišete budžet "${name}"?`);
+        if (answer) {
+            send_ajax_request("DELETE", "api/delete_budget",
+                (data) => {
+                    alert(`Uspešno ste obrisali budžet "${name}".`);
+                    document.getElementById("row-" + id).classList.add("hidden");
+                }, (data) => {
+                    alert(`Greška: ` + data.message);
+                }, "id", id);
+        }
+    }
+    </script>
+
+{% endblock %}

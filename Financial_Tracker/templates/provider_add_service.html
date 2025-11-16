@@ -1,0 +1,45 @@
+{% extends 'provider_user.html' %}
+{% load static %}
+{% block title %} Nova usluga {% endblock %}
+{% block content %}
+{{ repetition_limits|json_script:"repetition_limits" }}
+
+<form id="form">
+    {% csrf_token %}
+    {% for field in form %}
+        {% if field.name == "period" %}
+                {{ field }}
+            </div>
+        {% elif field.name == "puta" %}
+            <div class="formRow" id="row-period">
+                <label for="Period"> Period </label>
+                {{ field }}
+        {% else %}
+            {% include "form_field.html" %}
+        {% endif %}
+    {% endfor %}
+    <button class="addButton"> Dodaj novu pretplatu </button>
+</form>
+<script src="{% static 'javascript/send_form_request.js' %}"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        attach_form_api_request("/api/add_provider_service",
+            (data) => {
+                alert("Uspešno ste napravili novu uslugu.");
+                window.location.href="/services";
+            },
+            (data) => {
+                alert("Greška: " + data.message);
+            });
+
+        const LIMITS = JSON.parse(document.getElementById("repetition_limits").textContent);
+        period = document.getElementById("id_period");
+        times = document.getElementById("id_puta");
+        period.addEventListener("change", () => {
+            limit = LIMITS[period.value];
+            times.min = limit[0];
+            times.max = limit[1];
+        })
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,6 @@
+Budžeti:
+Mora da postoji već ulogovani korisnik sa računima:
+    -Test_RSD
+    -TEST_EUR
+Napravljeni tim redosledom. Korisnik ne sme da ima postojeće transakcije niti budžete.
+Korisnik mora da ima korisničko ime "testman", šifru "testman123" i email "testman@gmail.com"

@@ -1,0 +1,121 @@
+{% extends "registered_user.html" %}
+{% block title %} Pretplate {% endblock %}
+{% block content %}
+<button class="addButton" id="toggleSubs"> Moje pretplate </button>
+<button class="addButton" onclick="document.location='{% url 'new_subscription' %}'"> Dodaj pretplatu </button>
+    {% csrf_token %}
+    <script>
+    function unsubscribe(id, name) {
+        const answer = confirm(`Da li ste sigurni da želite da se odjavite sa pretplate "${name}"?`);
+        if (!answer) return;
+
+            send_ajax_request("POST", "api/unsubscribe/" + id,
+            (data) => {
+            alert(`Uspešno ste prekinuli pretplatu ka "${name}".`);
+            location.reload();
+        }, (data) => {
+            alert(`Greška:` + data.message);
+        });
+        }
+
+    function subscribe(id, name) {
+        const answer = confirm(`Da li ste sigurni da želite da se pretplatite na uslugu "${name}"?`);
+        if (!answer) return;
+
+            send_ajax_request("POST", "api/subscribe/" + id,
+            (data) => {
+            alert(`Uspešno ste pretplatili na "${name}".`);
+            location.reload();
+        }, (data) => {
+            alert(`Greška:` + data.message);
+        });
+    }
+
+    function delete_service(id, name) {
+        const answer = confirm(`Da li ste sigurni da želite da izbrišete uslugu "${name}"?\nSve pretplate na nju će biti izbrisane!`);
+        if (!answer) return;
+
+            send_ajax_request("DELETE", "api/delete_user_service/" + id,
+            (data) => {
+            alert(`Uspešno ste izbrisali uslugu "${name}".`);
+            location.reload();
+        }, (data) => {
+            alert(`Greška:` + data.message);
+        });
+    }
+    </script>
+    {% for subscription in subscriptions %}
+        {% if subscription.2.poruka is not None and subscription.2.poruka != "" %}
+            <h2 style="color: red">{{ subscription.0.pretty_provider }}, {{subscription.0.naziv}} ({{ subscription.2.datum }}): {{ subscription.2.poruka }}</h2>
+        {% endif %}
+    {% endfor %}
+<table id="contentTable">
+    <tr>
+        <th class="tableHeader"> Naziv pretplate </th>
+        <th class="tableHeader"> Pružalac usluga </th>
+        <th class="tableHeader"> Perioda uplate </th>
+        <th class="tableHeader"> Cena </th>
+        <th class="tableHeader"> Rok </th>
+        <th class="tableHeader"> Potvrda </th>
+        <th class="tableHeader"> Preplata </th>
+        <th class="tableHeader"> Brisanje </th>
+    </tr>
+    {% for subscription in subscriptions %}
+        <tr {% if subscription.1 is None %} class="notSubbed" {% endif %}>
+        <td class="tableVal"> {{ subscription.0.naziv }} </td>
+        <td class="tableVal"> {{ subscription.0.pretty_provider }} </td>
+        <td class="tableVal"> {{ subscription.0.puta }} {{ subscription.0.get_period_display }} </td>
+        {% if subscription.1 is not None %}
+        <td class="tableVal"> {{ subscription.1.cena }} </td>
+            {% if subscription.2 is not None %}
+            <td class="tableVal"> {{ subscription.2.datum }} </td>
+            <td class="tableVal">
+                {% if subscription.2.idtra is not None %}
+                <a href="{% url "edit_transaction" subscription.2.idtra.idtra %}"> {{ subscription.2.idtra.naziv }} </a>
+                {% else %}
+                <button class="subButton" onclick="document.location='{% url "payment_confirmation" subscription.2.iddug %}'">
+                    Potvrdi
+                </button>
+                {% endif %}
+            </td>
+            {% else %}
+            <td class="tableVal"></td>
+            <td class="tableVal"></td>
+            {% endif %}
+        <td class="tableVal">
+            <button {% if subscription.3 %} class="subButton" onclick="unsubscribe({{ subscription.0.idusl }}, '{{ subscription.0.naziv }}');" {% else %} class="subButton buttonDisabled" disabled {% endif %}>
+                Odjavi se
+            </button>
+        </td>
+        {% else %}
+        <td class="tableVal"> {{ subscription.0.cena }} </td>
+        <td class="tableVal"></td>
+        <td class="tableVal"> </td>
+        <td class="tableVal">
+            <button class="subButton" onclick="subscribe({{ subscription.0.idusl }}, '{{ subscription.0.naziv }}')"> Prijavi se </button>
+        </td>
+        {% endif %}
+        <td class="tableVal">
+            <button class="deleteButton{% if not subscription.0.user_defined %} buttonDisabled"{% else %}" onclick="delete_service({{ subscription.0.idusl }}, '{{ subscription.0.naziv }}')" {% endif %}>X</button>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+<script>
+    let mySubsToggle = false;
+
+    document.addEventListener("DOMContentLoaded", function() {
+        document.getElementById("toggleSubs").addEventListener("click", () => {
+            mySubsToggle = !mySubsToggle;
+
+            document.querySelectorAll("tr.notSubbed").forEach(row => {
+                if(mySubsToggle) row.classList.add("hidden");
+                else row.classList.remove("hidden");
+            });
+
+            if(mySubsToggle) document.getElementById("toggleSubs").classList.add("buttonPressed");
+            else document.getElementById("toggleSubs").classList.remove("buttonPressed");
+        });
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        {% load static %}
+        <link rel="stylesheet" href="{% static 'styles/style.css' %}">
+        <script src="{% static 'javascript/load_currencies.js' %}"></script>
+        <title>{% block title %}{% endblock %}</title>
+    </head>
+    <body>
+        <div id="homebar">
+            {% block navbar %} {% endblock %}
+        </div>
+        <div id="currencyBar">
+            <ul id="currencyList"></ul>
+            <div style="display: flex; justify-content: space-between;">
+                <input id="amountFrom" type="text" placeholder="Količina iz" class="currencyField">
+                <select id="currencyFrom" class="currencyField" style="margin-left: 0;">
+                    <option value="1" selected> RSD </option>
+                </select>
+                <button class="homebarButton" onclick="convert()">=></button>
+                <input id="amountTo" type="text" placeholder="Količina u" class="currencyField" disabled>
+                <select id="currencyTo" class="currencyField" style="margin-left: 0;">
+                    <option value="1" selected> RSD </option>
+                </select>
+            </div>
+        </div>
+        <script src="{% static '/javascript/generic_ajax_request.js' %}"></script>
+        <script>
+            let currency_from = document.getElementById("currencyFrom");
+            let currency_to = document.getElementById("currencyTo");
+            let amount_from = document.getElementById("amountFrom");
+            let amount_to = document.getElementById("amountTo");
+
+            function convert() {
+                const from = currency_from.value
+                const to = currency_to.value
+                const amount = amount_from.value
+                const today = new Date()
+                const day = String(today.getDate()).padStart(2, '0');
+                const month = String(today.getMonth() + 1).padStart(2, '0');
+                const year = today.getFullYear();
+                const date = `${day}.${month}.${year}`;
+
+                send_ajax_request("GET", '/api/get_currency_exchange',
+                    (data) => {
+                        amount_to.value = data.result
+                    },
+                    (data) => {
+                        alert("Greška: " + data.message);
+                    }, "from", from, "to", to, "date", date, "amount", amount);
+            }
+        </script>
+        {% block content %} {% endblock %}
+    </body>
+</html>

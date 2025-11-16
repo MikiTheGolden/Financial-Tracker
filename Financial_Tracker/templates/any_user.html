@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block navbar %}
+    <ul id="homebarList"></ul>
+    <button id="logoutButton" class="homebarButton" onclick="document.location='{% url 'login' %}'">Uloguj se</button>
+{% endblock %}

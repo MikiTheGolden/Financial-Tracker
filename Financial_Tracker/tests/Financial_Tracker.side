@@ -1,0 +1,738 @@
+{
+  "id": "0a9283b7-719c-480b-b2e7-14296b7580de",
+  "version": "2.0",
+  "name": "Financial_Tracker",
+  "url": "http://127.0.0.1:8000",
+  "tests": [{
+    "id": "3ea87044-20f6-4500-a34a-036ba9185361",
+    "name": "Pravljenje budzeta",
+    "commands": [{
+      "id": "aa968a56-c365-481e-ae06-07b97cdf8836",
+      "comment": "",
+      "command": "open",
+      "target": "/accounts",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "0dc6c4fc-64ea-4cd1-b7cd-543bb9670239",
+      "comment": "",
+      "command": "setWindowSize",
+      "target": "829x822",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "8910dac8-62dd-4670-94c3-0e87f7d56c5a",
+      "comment": "",
+      "command": "click",
+      "target": "css=.homebarListItem:nth-child(3) > .homebarButton",
+      "targets": [
+        ["css=.homebarListItem:nth-child(3) > .homebarButton", "css:finder"],
+        ["xpath=//button[@onclick=\"document.location=' /budgets'\"]", "xpath:attributes"],
+        ["xpath=//ul[@id='homebarList']/li[3]/button", "xpath:idRelative"],
+        ["xpath=//li[3]/button", "xpath:position"],
+        ["xpath=//button[contains(.,'Budžeti')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "699902ef-d172-4411-a05f-bfb804f36b87",
+      "comment": "",
+      "command": "click",
+      "target": "css=.addButton",
+      "targets": [
+        ["css=.addButton", "css:finder"],
+        ["xpath=//button[@onclick=\"document.location='/budgets/new'\"]", "xpath:attributes"],
+        ["xpath=//body/button", "xpath:position"],
+        ["xpath=//button[contains(.,'Dodaj novi budžet')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "efc8746e-f879-4969-840d-2d8be5f290ab",
+      "comment": "",
+      "command": "click",
+      "target": "id=id_naziv",
+      "targets": [
+        ["id=id_naziv", "id"],
+        ["name=naziv", "name"],
+        ["css=#id_naziv", "css:finder"],
+        ["xpath=//input[@id='id_naziv']", "xpath:attributes"],
+        ["xpath=//div[@id='row-naziv']/input", "xpath:idRelative"],
+        ["xpath=//form/div/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "8f26f171-bb47-4644-885f-154ce6f6cb24",
+      "comment": "",
+      "command": "type",
+      "target": "id=id_naziv",
+      "targets": [
+        ["id=id_naziv", "id"],
+        ["name=naziv", "name"],
+        ["css=#id_naziv", "css:finder"],
+        ["xpath=//input[@id='id_naziv']", "xpath:attributes"],
+        ["xpath=//div[@id='row-naziv']/input", "xpath:idRelative"],
+        ["xpath=//form/div/input", "xpath:position"]
+      ],
+      "value": "Test_budzet"
+    }, {
+      "id": "87ff5f9f-0342-4c40-b07f-7ad56f1f17bc",
+      "comment": "",
+      "command": "click",
+      "target": "id=id_iznos",
+      "targets": [
+        ["id=id_iznos", "id"],
+        ["name=iznos", "name"],
+        ["css=#id_iznos", "css:finder"],
+        ["xpath=//input[@id='id_iznos']", "xpath:attributes"],
+        ["xpath=//div[@id='row-iznos']/input", "xpath:idRelative"],
+        ["xpath=//div[2]/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "aad30173-6d91-4202-bcc1-40a97e211b64",
+      "comment": "",
+      "command": "type",
+      "target": "id=id_iznos",
+      "targets": [
+        ["id=id_iznos", "id"],
+        ["name=iznos", "name"],
+        ["css=#id_iznos", "css:finder"],
+        ["xpath=//input[@id='id_iznos']", "xpath:attributes"],
+        ["xpath=//div[@id='row-iznos']/input", "xpath:idRelative"],
+        ["xpath=//div[2]/input", "xpath:position"]
+      ],
+      "value": "1000"
+    }, {
+      "id": "c5015273-6787-422b-82cf-fe7e4859b75a",
+      "comment": "",
+      "command": "click",
+      "target": "css=.select2-selection",
+      "targets": [
+        ["css=.select2-selection", "css:finder"],
+        ["xpath=//div[@id='row-idkat']/span/span/span", "xpath:idRelative"],
+        ["xpath=//span/span/span", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "b4dd3f64-bc8a-4904-bd9c-06a633ab1924",
+      "comment": "",
+      "command": "type",
+      "target": "css=.select2-search__field",
+      "targets": [
+        ["css=.select2-search__field", "css:finder"],
+        ["xpath=//input[@type='search']", "xpath:attributes"],
+        ["xpath=//span/input", "xpath:position"]
+      ],
+      "value": "Plata"
+    }, {
+      "id": "72afbead-b406-4482-97fb-695b354f8b00",
+      "comment": "",
+      "command": "waitForText",
+      "target": "css=.select2-results__option",
+      "targets": [
+        ["css=.select2-results__option", "css:finder"],
+        ["xpath=//ul[@id='select2-id_idkat-results']/li", "xpath:idRelative"],
+        ["xpath=//span[2]/ul/li", "xpath:position"],
+        ["xpath=//li[contains(.,'Plata')]", "xpath:innerText"]
+      ],
+      "value": "Plata"
+    }, {
+      "id": "6a1cccd3-d9a2-41a0-8910-2c84e7941483",
+      "comment": "",
+      "command": "click",
+      "target": "css=.select2-results__option",
+      "targets": [
+        ["id=id_datum", "id"],
+        ["name=datum", "name"],
+        ["css=#id_datum", "css:finder"],
+        ["xpath=//input[@id='id_datum']", "xpath:attributes"],
+        ["xpath=//div[@id='row-datum']/input", "xpath:idRelative"],
+        ["xpath=//div[6]/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "32fbb013-8945-4a4b-9399-96e25f94dfa4",
+      "comment": "",
+      "command": "click",
+      "target": "id=id_idrac",
+      "targets": [
+        ["id=id_idrac", "id"],
+        ["name=idrac", "name"],
+        ["css=#id_idrac", "css:finder"],
+        ["xpath=//select[@id='id_idrac']", "xpath:attributes"],
+        ["xpath=//div[@id='row-idrac']/select", "xpath:idRelative"],
+        ["xpath=//div[7]/select", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "b2fac09a-c477-4395-a6e2-8ad032a327b1",
+      "comment": "",
+      "command": "select",
+      "target": "id=id_idrac",
+      "targets": [],
+      "value": "label=Test_RSD"
+    }, {
+      "id": "990b950b-bd17-4336-807a-08fc7c5cbc94",
+      "comment": "",
+      "command": "click",
+      "target": "css=#id_idrac > option:nth-child(6)",
+      "targets": [
+        ["css=#id_idrac > option:nth-child(6)", "css:finder"],
+        ["xpath=(//option[@value='6'])[2]", "xpath:attributes"],
+        ["xpath=//select[@id='id_idrac']/option[6]", "xpath:idRelative"],
+        ["xpath=//div[7]/select/option[6]", "xpath:position"],
+        ["xpath=//option[contains(.,'Test_RSD')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "52c2f7ee-6cfb-4d77-8776-3747c43ee1eb",
+      "comment": "",
+      "command": "click",
+      "target": "css=.addButton",
+      "targets": [
+        ["css=.addButton", "css:finder"],
+        ["xpath=//button[@type='submit']", "xpath:attributes"],
+        ["xpath=//form[@id='form']/button", "xpath:idRelative"],
+        ["xpath=//form/button", "xpath:position"],
+        ["xpath=//button[contains(.,'Dodaj novi budžet')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "20691719-9559-44f2-bc7a-4d80ab89305f",
+      "comment": "",
+      "command": "//assertAlert",
+      "target": "Uspešno ste napravili novi budžet.",
+      "targets": [],
+      "value": ""
+    }]
+  }, {
+    "id": "c20c0564-a133-426a-98b9-14215f8b05f8",
+    "name": "Prikaz budzeta",
+    "commands": [{
+      "id": "cbd41b77-8922-49d7-814c-47912e9011ba",
+      "comment": "",
+      "command": "open",
+      "target": "/accounts",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "67f91553-06e7-4e98-a5d1-8ac861a06264",
+      "comment": "",
+      "command": "setWindowSize",
+      "target": "963x876",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "a2008060-42fa-40d3-b1aa-6af6a54f3df5",
+      "comment": "",
+      "command": "click",
+      "target": "css=.homebarListItem:nth-child(3) > .homebarButton",
+      "targets": [
+        ["css=.homebarListItem:nth-child(3) > .homebarButton", "css:finder"],
+        ["xpath=//button[@onclick=\"document.location=' /budgets'\"]", "xpath:attributes"],
+        ["xpath=//ul[@id='homebarList']/li[3]/button", "xpath:idRelative"],
+        ["xpath=//li[3]/button", "xpath:position"],
+        ["xpath=//button[contains(.,'Budžeti')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "e5acf8e2-1f61-4594-9ad6-d16ff0a7253a",
+      "comment": "",
+      "command": "assertText",
+      "target": "css=.tableVal:nth-child(1)",
+      "targets": [
+        ["css=.tableVal:nth-child(1)", "css:finder"],
+        ["xpath=//tr[@id='row-12']/td", "xpath:idRelative"],
+        ["xpath=//td", "xpath:position"],
+        ["xpath=//td[contains(.,'Test_budzet')]", "xpath:innerText"]
+      ],
+      "value": "Test_budzet"
+    }, {
+      "id": "673071b4-d306-477c-8814-71406eb63e72",
+      "comment": "",
+      "command": "assertText",
+      "target": "css=.tableVal:nth-child(2)",
+      "targets": [
+        ["css=.tableVal:nth-child(2)", "css:finder"],
+        ["xpath=//tr[@id='row-12']/td[2]", "xpath:idRelative"],
+        ["xpath=//td[2]", "xpath:position"],
+        ["xpath=//td[contains(.,'Štednja')]", "xpath:innerText"]
+      ],
+      "value": "Štednja"
+    }, {
+      "id": "d282b6d5-eab6-4b20-af3e-be17204ce8e6",
+      "comment": "",
+      "command": "assertText",
+      "target": "css=.tableVal:nth-child(3)",
+      "targets": [
+        ["css=.tableVal:nth-child(3)", "css:finder"],
+        ["xpath=//tr[@id='row-12']/td[3]", "xpath:idRelative"],
+        ["xpath=//td[3]", "xpath:position"],
+        ["xpath=//td[contains(.,'0.0/1000.0 RSD')]", "xpath:innerText"]
+      ],
+      "value": "0.0/1000.0 RSD"
+    }, {
+      "id": "d12273bf-e838-4314-aeec-adc0e7998898",
+      "comment": "",
+      "command": "assertText",
+      "target": "css=.tableVal:nth-child(4)",
+      "targets": [
+        ["css=.tableVal:nth-child(4)", "css:finder"],
+        ["xpath=//tr[@id='row-12']/td[4]", "xpath:idRelative"],
+        ["xpath=//td[4]", "xpath:position"],
+        ["xpath=//td[contains(.,'23/10/2025')]", "xpath:innerText"]
+      ],
+      "value": "23/10/2025"
+    }, {
+      "id": "1de5046c-cac9-478c-81be-c2e7bf8ca21c",
+      "comment": "",
+      "command": "assertText",
+      "target": "css=.tableVal:nth-child(5)",
+      "targets": [
+        ["css=.tableVal:nth-child(5)", "css:finder"],
+        ["xpath=//tr[@id='row-12']/td[5]", "xpath:idRelative"],
+        ["xpath=//td[5]", "xpath:position"],
+        ["xpath=//td[contains(.,'Plata')]", "xpath:innerText"]
+      ],
+      "value": "Plata"
+    }, {
+      "id": "d700e0fc-ab3d-4e64-a1c3-b403e2827655",
+      "comment": "",
+      "command": "assertText",
+      "target": "css=.tableVal:nth-child(6)",
+      "targets": [
+        ["css=.tableVal:nth-child(6)", "css:finder"],
+        ["xpath=//tr[@id='row-12']/td[6]", "xpath:idRelative"],
+        ["xpath=//td[6]", "xpath:position"],
+        ["xpath=//td[contains(.,'Test_RSD')]", "xpath:innerText"]
+      ],
+      "value": "Test_RSD"
+    }]
+  }, {
+    "id": "e4f919a2-98d0-49ad-9ad6-30790c808e14",
+    "name": "Unos transakcije za budzet",
+    "commands": [{
+      "id": "686512ef-5ce6-4cf0-98ae-81e9603e07aa",
+      "comment": "",
+      "command": "open",
+      "target": "/accounts",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "35e5a4e4-1f42-4f81-94e8-5976f5109e62",
+      "comment": "",
+      "command": "setWindowSize",
+      "target": "963x876",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "7efc0527-6a2d-4fd2-9771-a9ee8aa8ca08",
+      "comment": "",
+      "command": "click",
+      "target": "css=.homebarListItem:nth-child(1) > .homebarButton",
+      "targets": [
+        ["css=.homebarListItem:nth-child(1) > .homebarButton", "css:finder"],
+        ["xpath=//button[@onclick=\"document.location='/transactions/1/'\"]", "xpath:attributes"],
+        ["xpath=//ul[@id='homebarList']/li/button", "xpath:idRelative"],
+        ["xpath=//button", "xpath:position"],
+        ["xpath=//button[contains(.,'Transakcije')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "990c891f-296f-447c-a4a8-8abd01bd99ec",
+      "comment": "",
+      "command": "click",
+      "target": "css=.addButton:nth-child(6)",
+      "targets": [
+        ["css=.addButton:nth-child(6)", "css:finder"],
+        ["xpath=//button[@onclick=\"document.location='/transactions/new'\"]", "xpath:attributes"],
+        ["xpath=//body/button", "xpath:position"],
+        ["xpath=//button[contains(.,'Dodaj novu transakciju')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "0e7062d5-2bb3-42f7-a2b5-5ac2873d3771",
+      "comment": "",
+      "command": "click",
+      "target": "id=id_naziv",
+      "targets": [
+        ["id=id_naziv", "id"],
+        ["name=naziv", "name"],
+        ["css=#id_naziv", "css:finder"],
+        ["xpath=//input[@id='id_naziv']", "xpath:attributes"],
+        ["xpath=//div[@id='row-naziv']/input", "xpath:idRelative"],
+        ["xpath=//form/div/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "cb429deb-41b0-461f-bf67-5f65491e426d",
+      "comment": "",
+      "command": "type",
+      "target": "id=id_naziv",
+      "targets": [
+        ["id=id_naziv", "id"],
+        ["name=naziv", "name"],
+        ["css=#id_naziv", "css:finder"],
+        ["xpath=//input[@id='id_naziv']", "xpath:attributes"],
+        ["xpath=//div[@id='row-naziv']/input", "xpath:idRelative"],
+        ["xpath=//form/div/input", "xpath:position"]
+      ],
+      "value": "Test_transakcija"
+    }, {
+      "id": "5c3547aa-5bcf-4e6e-9538-e42ca3677080",
+      "comment": "",
+      "command": "click",
+      "target": "id=row-naziv",
+      "targets": [
+        ["id=row-naziv", "id"],
+        ["css=#row-naziv", "css:finder"],
+        ["xpath=//div[@id='row-naziv']", "xpath:attributes"],
+        ["xpath=//form[@id='form']/div", "xpath:idRelative"],
+        ["xpath=//form/div", "xpath:position"],
+        ["xpath=//div[contains(.,'Naziv')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "8c0925c1-dcc8-4194-b374-c6fcef68ad22",
+      "comment": "",
+      "command": "click",
+      "target": "css=.select2-selection",
+      "targets": [
+        ["css=.select2-selection", "css:finder"],
+        ["xpath=//div[@id='row-idkat']/span/span/span", "xpath:idRelative"],
+        ["xpath=//span/span/span", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "0a2c0a2e-8357-47b8-a6b7-ed826dd0ac86",
+      "comment": "",
+      "command": "type",
+      "target": "css=.select2-search__field",
+      "targets": [
+        ["css=.select2-search__field", "css:finder"],
+        ["xpath=//input[@type='search']", "xpath:attributes"],
+        ["xpath=//span/input", "xpath:position"]
+      ],
+      "value": "Plata"
+    }, {
+      "id": "880f3d31-cfb8-4517-955f-a45c7e89fda5",
+      "comment": "",
+      "command": "waitForText",
+      "target": "css=.select2-results__option",
+      "targets": [
+        ["css=.select2-results__option", "css:finder"],
+        ["xpath=//ul[@id='select2-id_idkat-results']/li", "xpath:idRelative"],
+        ["xpath=//span[2]/ul/li", "xpath:position"],
+        ["xpath=//li[contains(.,'Plata')]", "xpath:innerText"]
+      ],
+      "value": "Plata"
+    }, {
+      "id": "ce340bd0-eb1a-4d40-a089-cb25f27bed81",
+      "comment": "",
+      "command": "click",
+      "target": "css=.select2-results__option",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "03c9ab36-17e5-4def-a01b-38b05492d8ed",
+      "comment": "",
+      "command": "click",
+      "target": "id=id_iznos",
+      "targets": [
+        ["id=id_iznos", "id"],
+        ["name=iznos", "name"],
+        ["css=#id_iznos", "css:finder"],
+        ["xpath=//input[@id='id_iznos']", "xpath:attributes"],
+        ["xpath=//div[@id='row-iznos']/input", "xpath:idRelative"],
+        ["xpath=//div[3]/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "49a6cd88-9305-4882-87c4-aa69d56cf828",
+      "comment": "",
+      "command": "type",
+      "target": "id=id_iznos",
+      "targets": [
+        ["id=id_iznos", "id"],
+        ["name=iznos", "name"],
+        ["css=#id_iznos", "css:finder"],
+        ["xpath=//input[@id='id_iznos']", "xpath:attributes"],
+        ["xpath=//div[@id='row-iznos']/input", "xpath:idRelative"],
+        ["xpath=//div[3]/input", "xpath:position"]
+      ],
+      "value": "600"
+    }, {
+      "id": "e374f5c9-6ce7-4dd0-9696-adbd346ebf89",
+      "comment": "",
+      "command": "click",
+      "target": "id=id_datum",
+      "targets": [
+        ["id=id_datum", "id"],
+        ["name=datum", "name"],
+        ["css=#id_datum", "css:finder"],
+        ["xpath=//input[@id='id_datum']", "xpath:attributes"],
+        ["xpath=//div[@id='row-datum']/input", "xpath:idRelative"],
+        ["xpath=//div[5]/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "f307be29-ae84-4b30-8ccc-506c647ed54b",
+      "comment": "",
+      "command": "type",
+      "target": "id=id_datum",
+      "targets": [
+        ["id=id_datum", "id"],
+        ["name=datum", "name"],
+        ["css=#id_datum", "css:finder"],
+        ["xpath=//input[@id='id_datum']", "xpath:attributes"],
+        ["xpath=//div[@id='row-datum']/input", "xpath:idRelative"],
+        ["xpath=//div[5]/input", "xpath:position"]
+      ],
+      "value": "2025-10-23"
+    }, {
+      "id": "0944dba0-15b1-441d-9c16-4f8899b87292",
+      "comment": "",
+      "command": "click",
+      "target": "id=id_racna",
+      "targets": [
+        ["id=id_racna", "id"],
+        ["name=racna", "name"],
+        ["css=#id_racna", "css:finder"],
+        ["xpath=//select[@id='id_racna']", "xpath:attributes"],
+        ["xpath=//div[@id='row-racna']/select", "xpath:idRelative"],
+        ["xpath=//div[8]/select", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "8c087e3e-4bdb-457f-8720-4de7a7abf582",
+      "comment": "",
+      "command": "select",
+      "target": "id=id_racna",
+      "targets": [],
+      "value": "label=Test_RSD"
+    }, {
+      "id": "801b76ba-c32d-486a-8f8d-c460db7bab09",
+      "comment": "",
+      "command": "click",
+      "target": "css=#id_racna > option:nth-child(3)",
+      "targets": [
+        ["css=#id_racna > option:nth-child(3)", "css:finder"],
+        ["xpath=(//option[@value='6'])[3]", "xpath:attributes"],
+        ["xpath=//select[@id='id_racna']/option[3]", "xpath:idRelative"],
+        ["xpath=//div[8]/select/option[3]", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "ab5d4cf1-7a68-4e54-83d0-cbb54def913a",
+      "comment": "",
+      "command": "click",
+      "target": "css=.addButton",
+      "targets": [
+        ["css=.addButton", "css:finder"],
+        ["xpath=//button[@type='submit']", "xpath:attributes"],
+        ["xpath=//form[@id='form']/button", "xpath:idRelative"],
+        ["xpath=//form/button", "xpath:position"],
+        ["xpath=//button[contains(.,'Dodaj novu transakciju')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "477284d5-f7ce-4204-85a9-2819cd8793f4",
+      "comment": "",
+      "command": "//assertAlert",
+      "target": "Uspešno ste napravili novu transakciju.",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "334f87ce-4f42-48de-b152-1c139096c70f",
+      "comment": "",
+      "command": "click",
+      "target": "css=.homebarListItem:nth-child(3) > .homebarButton",
+      "targets": [
+        ["css=.homebarListItem:nth-child(3) > .homebarButton", "css:finder"],
+        ["xpath=//button[@onclick=\"document.location=' /budgets'\"]", "xpath:attributes"],
+        ["xpath=//ul[@id='homebarList']/li[3]/button", "xpath:idRelative"],
+        ["xpath=//li[3]/button", "xpath:position"],
+        ["xpath=//button[contains(.,'Budžeti')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }]
+  }, {
+    "id": "e5b5d900-45ce-4945-be3c-350ded77e575",
+    "name": "Brisanje transakcija budzeta",
+    "commands": [{
+      "id": "64a96b27-faa7-4103-be99-90d9255e52c0",
+      "comment": "",
+      "command": "open",
+      "target": "/accounts",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "72b1cb9d-4d45-4635-9cb7-30eb31fa9f99",
+      "comment": "",
+      "command": "setWindowSize",
+      "target": "963x876",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "beade0d4-bca5-4ab3-8470-4c4a57b64934",
+      "comment": "",
+      "command": "click",
+      "target": "css=.homebarListItem:nth-child(1) > .homebarButton",
+      "targets": [
+        ["css=.homebarListItem:nth-child(1) > .homebarButton", "css:finder"],
+        ["xpath=//button[@onclick=\"document.location='/transactions/1/'\"]", "xpath:attributes"],
+        ["xpath=//ul[@id='homebarList']/li/button", "xpath:idRelative"],
+        ["xpath=//button", "xpath:position"],
+        ["xpath=//button[contains(.,'Transakcije')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "21564fa1-a291-466c-a1a9-d721166c15dd",
+      "comment": "",
+      "command": "chooseOkOnNextConfirmation",
+      "target": "",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "cf9a9bd4-fa49-4aab-a9fd-93f4385e1989",
+      "comment": "",
+      "command": "click",
+      "target": "css=.deleteButton",
+      "targets": [
+        ["css=.deleteButton", "css:finder"],
+        ["xpath=//button[@onclick=\"delete_transaction(18, 'Test_transakcija')\"]", "xpath:attributes"],
+        ["xpath=//tr[@id='row-18']/td[5]/button", "xpath:idRelative"],
+        ["xpath=//td[5]/button", "xpath:position"],
+        ["xpath=//button[contains(.,'X')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "cdf1b929-13e6-45f6-a5f8-df7bbc4c0c9c",
+      "comment": "",
+      "command": "assertConfirmation",
+      "target": "Da li želite da trajno obrišete transakciju \"Test_transakcija\"?",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "d54732db-b15c-4a3d-b426-b142acb039fb",
+      "comment": "",
+      "command": "webdriverChooseOkOnVisibleConfirmation",
+      "target": "",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "92360086-b490-4dad-b202-d392330d8a8e",
+      "comment": "",
+      "command": "//assertAlert",
+      "target": "Uspešno ste izbrisali transakciju \"Test_transakcija\".",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "9adf60e6-5ce1-41c7-bfb2-716db9ca5999",
+      "comment": "",
+      "command": "click",
+      "target": "css=.homebarListItem:nth-child(3) > .homebarButton",
+      "targets": [
+        ["css=.homebarListItem:nth-child(3) > .homebarButton", "css:finder"],
+        ["xpath=//button[@onclick=\"document.location=' /budgets'\"]", "xpath:attributes"],
+        ["xpath=//ul[@id='homebarList']/li[3]/button", "xpath:idRelative"],
+        ["xpath=//li[3]/button", "xpath:position"],
+        ["xpath=//button[contains(.,'Budžeti')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "f93baf42-092f-4c92-bfda-d82f5e51c850",
+      "comment": "",
+      "command": "assertText",
+      "target": "css=.tableVal:nth-child(3)",
+      "targets": [
+        ["css=.tableVal:nth-child(3)", "css:finder"],
+        ["xpath=//tr[@id='row-12']/td[3]", "xpath:idRelative"],
+        ["xpath=//td[3]", "xpath:position"],
+        ["xpath=//td[contains(.,'0.0/1000.0 RSD')]", "xpath:innerText"]
+      ],
+      "value": "0.0/1000.0 RSD"
+    }]
+  }, {
+    "id": "79012a3f-b267-4556-b39d-036145a4d307",
+    "name": "Brisanje budzeta",
+    "commands": [{
+      "id": "472c49a6-ac31-4544-aea9-a5e603e50a87",
+      "comment": "",
+      "command": "open",
+      "target": "/accounts",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "b704a521-e4e7-46c9-89a1-8f605efe806c",
+      "comment": "",
+      "command": "setWindowSize",
+      "target": "963x876",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "e742b4ec-370d-457d-b745-21ad6f8f746b",
+      "comment": "",
+      "command": "click",
+      "target": "css=.homebarListItem:nth-child(3) > .homebarButton",
+      "targets": [
+        ["css=.homebarListItem:nth-child(3) > .homebarButton", "css:finder"],
+        ["xpath=//button[@onclick=\"document.location=' /budgets'\"]", "xpath:attributes"],
+        ["xpath=//ul[@id='homebarList']/li[3]/button", "xpath:idRelative"],
+        ["xpath=//li[3]/button", "xpath:position"],
+        ["xpath=//button[contains(.,'Budžeti')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "006f9394-0915-4fc9-9099-25131c07661d",
+      "comment": "",
+      "command": "chooseOkOnNextConfirmation",
+      "target": "",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "8e0fa2f1-b14f-4d6b-8ccc-4dd4a5a4097f",
+      "comment": "",
+      "command": "click",
+      "target": "css=.deleteButton",
+      "targets": [
+        ["css=.deleteButton", "css:finder"],
+        ["xpath=//button[@onclick=\"delete_budget(12, 'Test_budzet')\"]", "xpath:attributes"],
+        ["xpath=//tr[@id='row-12']/td[7]/button", "xpath:idRelative"],
+        ["xpath=//td[7]/button", "xpath:position"],
+        ["xpath=//button[contains(.,'X')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "3eeaf432-69a3-405a-a7d6-c341b27314fa",
+      "comment": "",
+      "command": "assertConfirmation",
+      "target": "Da li želite da obrišete budžet \"Test_budzet\"?",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "ed30b305-e48b-4f07-971e-31bb24f157d1",
+      "comment": "",
+      "command": "webdriverChooseOkOnVisibleConfirmation",
+      "target": "",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "d477a399-2800-4479-94cc-1b0825b3739a",
+      "comment": "",
+      "command": "//assertAlert",
+      "target": "Uspešno ste obrisali budžet \"Test_budzet\".",
+      "targets": [],
+      "value": ""
+    }]
+  }],
+  "suites": [{
+    "id": "44c528d4-a464-4c0e-8ba3-6d5736ed03a2",
+    "name": "Budzeti",
+    "persistSession": false,
+    "parallel": false,
+    "timeout": 300,
+    "tests": ["3ea87044-20f6-4500-a34a-036ba9185361", "c20c0564-a133-426a-98b9-14215f8b05f8", "e4f919a2-98d0-49ad-9ad6-30790c808e14", "e5b5d900-45ce-4945-be3c-350ded77e575", "79012a3f-b267-4556-b39d-036145a4d307"]
+  }],
+  "urls": ["http://127.0.0.1:8000/"],
+  "plugins": []
+}

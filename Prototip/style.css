@@ -1,0 +1,266 @@
+#homebar {
+    background-color: #333333;
+    display: flex;
+    justify-content: space-between;
+}
+
+#homebarList {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    display: flex
+}
+
+.homebarButton {
+    color: white;
+    text-align: center;
+    padding: 16px;
+    font-size: 1.5em;
+    text-decoration: none;
+    background-color: transparent;
+    background-repeat: no-repeat;
+    border: none;
+    cursor: pointer;
+    overflow: hidden;
+    outline: none;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.homebarButton:hover {
+    background-color: black;
+}
+
+#currencyBar{
+    background-color: #444444;
+    display: flex;
+    justify-content: space-between;
+}
+
+#currencyArrow{
+    text-align: center;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16pt;
+    margin-left: 15px;
+    margin-right: 15px;
+}
+
+#currencyList{
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    display: flex
+}
+
+::placeholder {
+  color: white;
+  opacity: 0.75; 
+}
+
+.currencyBarText{
+    color: white;
+    text-align: center;
+    padding: 16px;
+    font-size: 0.75em;
+    text-decoration: none;
+    background-color: transparent;
+    background-repeat: no-repeat;
+    border: none;
+    overflow: hidden;
+    outline: none;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.currencyField{
+    background-color: #666666;
+    color: white;
+}
+
+#contentTable {
+    margin-top: 10px;
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tableVal, .tableHeader {
+    font-size: 1.5em;
+    border-style: solid;
+    border-width: 1px;
+    margin: 0;
+    padding: 5px;
+    text-align: center;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.deleteButton {
+    text-decoration: none;
+    background-color: #db1a1a;
+    font-size: 1.5em;
+    color: white;
+    background-repeat: no-repeat;
+    cursor: pointer;
+    overflow: hidden;
+    outline: none;
+    aspect-ratio: 1 / 1;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;   
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s;
+    line-height: 0;
+}
+
+.deleteButton:hover:not(.buttonDisabled) {
+    background-color: #991111;
+}
+
+.addButton {
+    text-decoration: none;
+    background-color: #75d453;
+    font-size: 1.5em;
+    color: white;
+    background-repeat: no-repeat;
+    cursor: pointer;
+    overflow: hidden;
+    outline: none;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;   
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s;
+    margin: 10px 10px 0 10px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.addButton:hover:not(.buttonDisabled) {
+    background-color: #5aa340;
+}
+
+.confirmButton {
+    text-decoration: none;
+    background-color: #75d453;
+    font-size: 1.5em;
+    color: white;
+    background-repeat: no-repeat;
+    cursor: pointer;
+    overflow: hidden;
+    outline: none;
+    aspect-ratio: 1 / 1;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;   
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s;
+    line-height: 0;
+}
+
+.confirmButton:hover:hover:not(.buttonDisabled){
+    background-color: #5aa340;
+}
+
+.editButton {
+    text-decoration: none;
+    background-color: #333333;
+    font-size: 0;
+    color: white;
+    background-repeat: no-repeat;
+    cursor: pointer;
+    overflow: hidden;
+    outline: none;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;   
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s;
+    width: fit-content;
+}
+
+.editButton:hover:not(.buttonDisabled) {
+    background-color: black;
+}
+
+.editIcon {
+    width: 1.5rem;
+    height: 1.5rem;
+}
+
+.subButton {
+    text-decoration: none;
+    background-color: #333333;
+    font-size: 1em;
+    color: white;
+    background-repeat: no-repeat;
+    cursor: pointer;
+    overflow: hidden;
+    outline: none;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;   
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s;
+    width: fit-content;
+}
+
+.subButton:hover:not(.buttonDisabled) {
+    background-color: black;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.buttonDisabled {
+  filter: brightness(70%) grayscale(40%);
+  cursor: not-allowed;
+}
+
+.formRow { 
+    display: flex;
+    font-family: Arial, Helvetica, sans-serif;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    align-items: center;
+}
+
+.formRow label {
+    width: 250px;
+    font-size: 1.5em;
+    display: inline-block;
+}
+
+.formRow input,
+.formRow select {
+    margin-left: 25px;
+    flex-grow: 1;  
+    min-width: 0;     
+    box-sizing: border-box;
+    font-size: 1.5em;
+    flex-shrink: 0;
+    height: 2em;
+    display: inline-block;
+}
+
+#form { 
+    margin-top: 50px;
+    margin: 50px auto;
+    width: fit-content;
+    align-items: center;
+}
+
+#form .addButton {
+    display: block;
+    margin: 20px auto;
+    margin-top: 25px;
+}
+
+.multiInputRow input {
+    width: 50px;
+    margin-right: 10px;
+}

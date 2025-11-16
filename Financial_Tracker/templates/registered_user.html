@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block navbar %}
+<ul id="homebarList">
+    <li class="homebarListItem">
+        <button class="homebarButton" onclick="document.location='{% url 'transaction_list' 1 %}'">Transakcije</button>
+    </li>
+    <li class="homebarListItem">
+        <button class="homebarButton" onclick="document.location='{% url 'account_list' %}'">Računi</button>
+    </li>
+    <li class="homebarListItem">
+        <button class="homebarButton"onclick="document.location=' {% url 'budgets_list' %}'">Budžeti</button>
+    </li>
+    <li class="homebarListItem">
+        <button class="homebarButton" onclick="document.location='{% url 'subscription_list' %}'">Pretplate</button>
+    </li>
+</ul>
+<button id="logoutButton" class="homebarButton" onclick="log_out()">Izloguj se</button>
+
+    <script>
+        function log_out(){
+            send_ajax_request("GET", "/api/logout",
+                (data) =>{
+                window.location="any_user_login_page.html";
+            },
+                (data)=>{
+                alert("Greska: " + data.message)
+                })
+        }
+    </script>
+{% endblock %}

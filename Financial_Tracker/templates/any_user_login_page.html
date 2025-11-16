@@ -1,0 +1,38 @@
+{% extends 'any_user.html' %}
+{% load static %}
+{% block title %} Ulogovanje {% endblock %}
+{% block content %}
+    <h1>Ulogovanje na nalog</h1>
+    <form id="form">
+        {% csrf_token %}
+    {% for field in form %}
+        {% include "form_field.html" %}
+    {% endfor %}
+    <div class="formRow">
+        <button class="addButton" type="submit">Uloguj se</button>
+        <button  id="resetButton" onclick="document.location='/accounts/password_reset/'">Resetuj lozinku</button>
+        </div>
+        <br>
+        <div class="formRow">
+            <a style="cursor: pointer" onclick="document.location='{% url 'register' %}'">Kreiraj korisnički nalog</a>
+            <a style="cursor: pointer" onclick="document.location='{% url 'register_provider' %}'">Kreiraj nalog pružaoca usluga</a>
+        </div>
+    </form>
+    <script src="{% static 'javascript/send_form_request.js' %}"></script>
+    <script>
+    document.addEventListener("DOMContentLoaded", () =>{
+        attach_form_api_request("/api/login",
+            (data) => {
+                alert("Uspesan log in");
+                if (data.is_provider){
+                    window.location.href='/services'
+                } else {
+                    window.location.href='/accounts'
+                }
+            },
+            (data) => {
+                alert("Greska: " + data.error);
+            });
+        });
+    </script>
+{% endblock %}

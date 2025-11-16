@@ -1,0 +1,37 @@
+{% if page.has_previous %}
+<button class="addButton" onclick="document.location='{% url url_name page.previous_page_number %}?{{ request.GET.urlencode }}'"> < </button>
+{% endif %}
+    <span class="page_style"> {{ page.number }}/{{ page.paginator.num_pages }} </span>
+{% if page.has_next %}
+<button class="addButton" onclick="document.location='{% url url_name page.next_page_number %}?{{ request.GET.urlencode }}'"> > </button>
+{% endif %}
+    {% if page.paginator.num_pages > 1 %}
+    <form method="get" class="jump-form" style="display:inline; margin-left:1em;" onsubmit="return goToPage(event)">
+        {% csrf_token %}
+        <button type="submit" class="addButton">Idi</button>
+        <label class="page_style" for="page_input">na stranicu:</label>
+        <input
+            class="page_style"
+            type="number"
+            id="page_input"
+            name="page"
+            min="1"
+            max="{{ page.paginator.num_pages }}"
+            value="{{ page.number }}">
+    </form>
+<script>
+function goToPage(event) {
+    event.preventDefault();
+    const input = document.getElementById('page_input');
+    const page = parseInt(input.value);
+    const maxPage = parseInt(input.max);
+    if (page >= 1 && page <= maxPage) {
+        const query = new URLSearchParams(window.location.search);
+        const queryString = query.toString();
+        window.location.href = `/{{ url }}/${page}/` + (queryString ? `?${queryString}` : '');
+    } else {
+        alert(`Broj stranice mora biti između 1 i ${maxPage}`);
+    }
+}
+</script>
+    {% endif %}

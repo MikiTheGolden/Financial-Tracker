@@ -1,0 +1,25 @@
+{% extends 'registered_user.html' %}
+{% load static %}
+{% block title %} Računi {% endblock %}
+{% block content %}
+    <form id="form">
+        {% csrf_token %}
+    {% for field in form %}
+        {% include "form_field.html" %}
+    {% endfor %}
+        <button type="submit" class="addButton"> Dodaj novi račun </button>
+    </form>
+    <script src="{% static 'javascript/send_form_request.js' %}"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            attach_form_api_request("/api/add_account",
+                (data) => {
+                    alert("Uspešno ste napravili novi račun.");
+                    window.location.href="/accounts";
+                },
+                (data) => {
+                    alert("Greška: " + data.message);
+                });
+        });
+    </script>
+{% endblock %}

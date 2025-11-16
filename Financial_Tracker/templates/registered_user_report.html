@@ -1,0 +1,84 @@
+{% extends 'registered_user.html' %}
+{% load static %}
+{% block title %} Izveštaj {% endblock %}
+{% block content %}
+<!DOCTYPE html>
+<form id="form">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    {{ form.media }}
+    {% csrf_token %}
+    {% for field in form %}
+        {% include "form_field.html" %}
+    {% endfor %}
+    <button class="addButton" id="reportButton"> Generiši izveštaj </button>
+</form>
+    <script src="{% static 'javascript/send_form_request.js' %}"></script>
+<script>
+window.addEventListener("DOMContentLoaded", () => {
+    const period = document.querySelector('select[name="period"]');
+    const date = document.getElementById('row-date');
+    const dateField = document.getElementById('id_date');
+    const month = document.getElementById('row-month');
+    const monthField = document.getElementById('id_month');
+    const year = document.getElementById('row-year');
+    const yearField = document.getElementById('id_year');
+
+    const today = new Date();
+    const yyyy = today.getFullYear();
+    const mm = String(today.getMonth() + 1).padStart(2, '0');
+    const dd = String(today.getDate()).padStart(2, '0');
+
+    function updateInputs() {
+        date.classList.add("hidden");
+        month.classList.add("hidden");
+        year.classList.add("hidden");
+        dateField.value = "1970-01-01";
+        monthField.value = "01";
+        yearField.value = "1970";
+
+        switch(period.value) {
+            case "day":
+                date.classList.remove("hidden");
+                dateField.value = `${yyyy}-${mm}-${dd}`;
+                break;
+            case "month":
+                month.classList.remove("hidden");
+                monthField.value = mm;
+                break;
+            case "year":
+                year.classList.remove("hidden");
+                yearField.value = yyyy;
+                break;
+        }
+    }
+
+    updateInputs();
+    period.addEventListener('change', updateInputs);
+
+    attach_form_api_request("/api/generate_transaction_report",
+    async (response) => {
+        const blob = await response.blob();
+        console.log(blob)
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        const disposition = response.headers.get('Content-Disposition');
+        filename = disposition
+            .split('filename=')[1]
+            .replace(/"/g, '')
+            .trim();
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        window.URL.revokeObjectURL(url);
+        alert("Uspešno ste napravili izveštaj.");
+
+    }, async (response) => {
+        const data = await response.json();
+        alert(`Greška:` + data.message);
+    }, /* receiveJson = */ false);
+});
+</script>
+{% endblock %}
+
